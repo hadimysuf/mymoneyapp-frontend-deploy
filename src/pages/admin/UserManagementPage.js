@@ -71,8 +71,8 @@ export const UserManagementPage = () => {
                         borderRadius: '12px',
                         fontSize: '12px',
                         fontWeight: 'bold',
-                        backgroundColor: user.role === 'admin' ? '#fee2e2' : '#f0fdf4',
-                        color: user.role === 'admin' ? '#991b1b' : '#166534',
+                        backgroundColor: user.role?.toLowerCase() === 'admin' ? '#fee2e2' : '#f0fdf4',
+                        color: user.role?.toLowerCase() === 'admin' ? '#991b1b' : '#166534',
                       }}>
                         {user.role}
                       </span>
@@ -106,7 +106,7 @@ export const UserManagementPage = () => {
                         Lihat Detail
                       </button>
                       
-                      {user.role !== 'admin' && (
+                      {user.role?.toLowerCase() !== 'admin' && (
                         <button
                           onClick={() => handleToggleStatus(user.id, user.status)}
                           style={{

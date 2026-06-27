@@ -201,7 +201,7 @@ function App() {
     );
   }
 
-  const isAdmin = auth?.user?.role === 'admin';
+  const isAdmin = auth?.user?.role?.toLowerCase() === 'admin';
 
   return (
     <Router>

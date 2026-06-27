@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom';
 import { styles } from '../styles/appStyles';
 
 export const Navbar = ({ currentUser, onLogout }) => {
-  const isAdmin = currentUser?.role === 'admin';
+  const isAdmin = currentUser?.role?.toLowerCase() === 'admin';
 
   return (
     <nav style={styles.nav}>

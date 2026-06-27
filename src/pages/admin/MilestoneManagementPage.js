@@ -29,7 +29,7 @@ export const MilestoneManagementPage = () => {
         api.get('/api/admin/users')
       ]);
       setMilestones(resM.data);
-      setUsers(resU.data.filter(u => u.role !== 'admin'));
+      setUsers(resU.data.filter(u => u.role?.toLowerCase() !== 'admin'));
     } catch (err) {
       console.error('Gagal mengambil data milestone/user:', err);
     } finally {
