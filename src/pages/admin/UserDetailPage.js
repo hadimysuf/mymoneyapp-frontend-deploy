@@ -12,30 +12,30 @@ export const UserDetailPage = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        setLoading(true);
+        const [resUsers, resSummary, resTrans] = await Promise.all([
+          api.get('/api/admin/users'),
+          api.get(`/api/admin/users/${id}/summary`),
+          api.get(`/api/admin/users/${id}/transactions`)
+        ]);
+
+        const foundUser = resUsers.data.find(u => String(u.id) === String(id));
+        setUser(foundUser);
+        setSummary(resSummary.data);
+        setTransactions(resTrans.data);
+      } catch (err) {
+        console.error('Gagal mengambil detail aktivitas user:', err);
+        alert('Gagal memuat data pengguna.');
+        navigate('/admin/users');
+      } finally {
+        setLoading(false);
+      }
+    };
+
     fetchUserData();
-  }, [id]);
-
-  const fetchUserData = async () => {
-    try {
-      setLoading(true);
-      const [resUsers, resSummary, resTrans] = await Promise.all([
-        api.get('/api/admin/users'),
-        api.get(`/api/admin/users/${id}/summary`),
-        api.get(`/api/admin/users/${id}/transactions`)
-      ]);
-
-      const foundUser = resUsers.data.find(u => String(u.id) === String(id));
-      setUser(foundUser);
-      setSummary(resSummary.data);
-      setTransactions(resTrans.data);
-    } catch (err) {
-      console.error('Gagal mengambil detail aktivitas user:', err);
-      alert('Gagal memuat data pengguna.');
-      navigate('/admin/users');
-    } finally {
-      setLoading(false);
-    }
-  };
+  }, [id, navigate]);
 
   if (loading) return <div style={styles.container}><p>Memuat data aktivitas...</p></div>;
   if (!user) return <div style={styles.container}><p>Pengguna tidak ditemukan.</p></div>;
